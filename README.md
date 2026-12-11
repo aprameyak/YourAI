@@ -24,6 +24,14 @@
 - **Language**: TypeScript, Node.js
 - **Model Inference**: Ollama (local LLMs, e.g. LLaMA 3)
 
+## Privacy & Data Security
+
+YourAI is designed to be private by default:
+
+- **All conversations are stored locally on your device.** Chats live as JSON files in your system's `userData` directory (`app.getPath('userData')` → `conversations/`), and app settings in `settings.json` next to them. Nothing is uploaded anywhere.
+- **No telemetry, analytics, or third-party tracking.** The app contains no analytics SDKs and makes no network calls except to your local Ollama server.
+- **Inference happens entirely on your machine.** The only network traffic is a `localhost` connection to Ollama (port `11434`) to run the model; your prompts and responses never leave your computer.
+
 ## Getting started
 
 Requires [Node.js](https://nodejs.org) and [Ollama](https://ollama.com/download).
