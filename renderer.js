@@ -188,6 +188,18 @@ sendBtn.addEventListener('click', async () => {
   if (!input) return;
   
   errorMessage.textContent = '';
+  try {
+    const stillRunning = await window.electronAPI.ollamaStatus();
+    if (!stillRunning) {
+      errorMessage.textContent = 'Ollama is not reachable. Start it again, then send your message.';
+      youraiStatusDiv.textContent = 'Ollama disconnected. Start it again to keep chatting.';
+      youraiStatusDiv.style.color = '#ff6b6b';
+      return;
+    }
+  } catch (statusError) {
+    errorMessage.textContent = 'Ollama is not reachable. Start it again, then send your message.';
+    return;
+  }
   appendBubble('You', input);
   userInput.value = '';
   
