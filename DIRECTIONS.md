@@ -21,3 +21,20 @@ Clone this repository:
    cd yourai
 npm install
 npm start
+
+## Managing Local Models
+
+List the models already installed:
+
+```bash
+ollama list
+```
+
+Pull another model:
+
+```bash
+ollama pull mistral
+```
+
+YourAI talks to the local Ollama server from `index.js`. The model menu in the window calls `setModel` through `preload.js`, and chat requests use the model that is currently selected.
+
