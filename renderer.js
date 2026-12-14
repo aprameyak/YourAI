@@ -267,7 +267,9 @@ userInput.addEventListener('keydown', (e) => {
 });
 
 newChatBtn.addEventListener('click', clearConversation);
-saveChatBtn.addEventListener('click', saveConversation);
+if (saveChatBtn) {
+  saveChatBtn.addEventListener('click', saveConversation);
+}
 
 // Model switching
 modelSelect.addEventListener('change', async (e) => {
