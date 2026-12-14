@@ -49,8 +49,15 @@ let currentModel = 'llama3.2:latest'; // Dynamic model selection
 
 // Function to change model
 function changeModel(newModel) {
-  currentModel = newModel;
+  if (typeof newModel !== 'string' || !newModel.trim()) {
+    return false;
+  }
+  currentModel = newModel.trim();
   return true;
+}
+
+function hasSelectedModel() {
+  return typeof currentModel === 'string' && currentModel.trim().length > 0;
 }
 
 // Function to get current model
@@ -153,6 +160,11 @@ function ollamaQueryWithStreaming(prompt) {
       const ollamaRunning = await checkOllamaStatus();
       if (!ollamaRunning) {
         reject('Ollama is not running. Please start Ollama first.');
+        return;
+      }
+
+      if (!hasSelectedModel()) {
+        reject('No model is selected. Choose a model before sending a message.');
         return;
       }
 
@@ -286,7 +298,10 @@ ipcMain.handle('check-model', async () => {
 });
 
 ipcMain.handle('set-model', async (event, model) => {
-  return changeModel(model);
+  if (!changeModel(model)) {
+    throw new Error('No model is selected. Choose a model before sending a message.');
+  }
+  return true;
 });
 
 ipcMain.handle('get-current-model', async () => {
