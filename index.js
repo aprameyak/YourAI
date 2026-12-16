@@ -28,6 +28,7 @@ function createWindow() {
   
   // Store window reference for streaming events
   global.mainWindow = win;
+  warnIfNoLocalModels();
   
   return win;
 }
@@ -79,6 +80,37 @@ function checkOllamaStatus() {
     req.on('error', () => resolve(false));
     req.end();
   });
+}
+
+// Check at window startup without delaying it or mistaking an offline server for an empty one.
+function warnIfNoLocalModels() {
+  const req = http.get({
+    hostname: 'localhost',
+    port: 11434,
+    path: '/api/tags',
+    timeout: 2000,
+  }, (res) => {
+    res.on('error', () => {});
+    if (res.statusCode !== 200) {
+      res.resume();
+      return;
+    }
+    let data = '';
+    res.setEncoding('utf8');
+    res.on('data', (chunk) => data += chunk);
+    res.on('end', () => {
+      try {
+        const { models } = JSON.parse(data);
+        if (Array.isArray(models) && models.length === 0) {
+          console.warn('No local Ollama models found. Download one with: ollama pull llama3.2');
+        }
+      } catch {
+        // An invalid response is not proof that no models are installed.
+      }
+    });
+  });
+  req.on('timeout', () => req.destroy());
+  req.on('error', () => {});
 }
 
 // Check if model is available

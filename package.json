@@ -6,6 +6,7 @@
     "start": "npx electron .",
     "dev": "npx electron . --dev",
     "build": "tsc",
+    "test": "node --test test/*.test.js",
     "build:watch": "tsc --watch",
     "package": "npx electron-builder",
     "dist": "npm run build && npx electron-builder --publish=never"
